@@ -9,7 +9,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 
 ## Later
 - [ ] Predict on new x values
-- [ ] R squared of the fit
+- [x] R squared of the fit
 
 ## Not in this repository
 - No model weights

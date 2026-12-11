@@ -31,3 +31,16 @@ python -m unittest test_ols1.py
 No predict step and no R². You have the line. Scoring new `x` values is unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python ols1.py 1,2,3 3,5,7
+```
+
+```
+(2.0, 1.0)
+```
+
+The first argument is `x`, the second is `y`. No arguments still prints the example above.
+
+`r_squared` on that same line is `1.0`.
