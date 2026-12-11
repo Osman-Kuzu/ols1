@@ -1,32 +1,33 @@
 # ols1
 
-A straight line through noisy pairs needs an explicit fit. ols1 is ordinary least squares in one variable.
+Ordinary least squares for one variable. Returns `(slope, intercept)` for `y = slope * x + intercept`.
 
-Field: Mathematics.
+```python
+import ols1
 
-## Run
-
-```
-python ols1.py
+ols1.ols([1.0, 2.0, 3.0], [3.0, 5.0, 7.0])  # (2.0, 1.0)
 ```
 
-## Output from this machine
+`python ols1.py` prints:
 
 ```
 (2.0, 1.0)
 ```
 
-## Test
+## What it does
+
+`slope = cov(x, y) / var(x)`, then `intercept = mean(y) - slope * mean(x)`. The points `(1, 3), (2, 5), (3, 7)` sit on `y = 2x + 1`, so the fit is exact.
+
+Fewer than two points, mismatched lengths, or zero variance in `x` (a vertical stack) raise `ValueError`.
+
+## Run the tests
 
 ```
 python -m unittest test_ols1.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+No predict step and no R². You have the line. Scoring new `x` values is unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
